@@ -1845,6 +1845,8 @@ def mostrar_resumos(motor):
 def botoes(opcoes, chave):
     """Desenha os botões de uma pergunta. Texto curto: lado a lado; texto longo: um embaixo do outro,
     na largura toda (senão o texto fica espremido e não dá para ler). Devolve a opção clicada (ou None)."""
+    if not opcoes:          # pergunta de resposta livre ("Qual o nome da cliente?"): sem botões
+        return [None]
     longo = max((len(op["rotulo"]) for op in opcoes), default=0) > 16 or len(opcoes) > 3
     clicada = None
     if longo:

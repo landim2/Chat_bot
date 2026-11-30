@@ -551,8 +551,30 @@ def aplicar_correcoes(motor, correcoes):
 
 
 def confirmar(motor):
+    """Grava o registro confirmado. Qualquer erro aparece no chat (e no log do servidor), nunca em silêncio."""
+    try:
+        _confirmar_registro(motor)
+    except Exception as erro:
+        import traceback
+        traceback.print_exc()                         # vai para o log (no Streamlit Cloud: Manage app)
+        print("[confirmar] ação:", S.get("atual"), flush=True)
+        try:
+            motor.conn.rollback()
+        except Exception:
+            pass
+        responder(f"⚠️ Não consegui gravar o registro ({type(erro).__name__}: {erro}). Nada foi salvo. "
+                  "Tente de novo ou mande a mensagem outra vez.")
+        S.atual, S.estado, S.pergunta = None, "livre", None
+
+
+def _confirmar_registro(motor):
+    if not S.get("atual"):
+        responder("Não havia nenhum registro esperando confirmação.")
+        S.estado = "livre"
+        return
     prep = motor.preparar(S.atual["acao"])
     if not prep.pronta:
+        print("[confirmar] ainda havia perguntas:", [p.texto for p in prep.perguntas], flush=True)
         preparar_atual(motor)
         return
     r = motor.executar(prep)

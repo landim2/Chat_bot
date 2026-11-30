@@ -1,0 +1,24 @@
+# Segredos: a chave da OpenAI NUNCA vai para o GitHub
+.env
+.env.txt
+env
+env.txt
+.streamlit/secrets.toml
+
+# Dados reais do estúdio (só o banco de demonstração vai para o GitHub)
+banco/arquivos/estetica.db
+banco/arquivos/estetica.db-*
+banco/arquivos/log_uso.csv
+banco/arquivos/*.bak
+
+# Ambiente e lixo do Python / editor / Windows
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+_lixeira/
+Thumbs.db
+desktop.ini
+.DS_Store

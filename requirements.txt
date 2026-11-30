@@ -1,0 +1,8 @@
+streamlit>=1.64
+openai
+python-dotenv
+openpyxl
+pytest
+pandas
+altair
+pillow

@@ -1,0 +1,12 @@
+Logo do chatbot
+===============
+
+Salve NESTA pasta a logo do sistema: qualquer nome, em JPG, JPEG, JFIF, PNG, WEBP, GIF ou BMP.
+(Se houver mais de uma imagem aqui, vale a mais recente.)
+
+- Ela aparece como a "foto" do chatbot nas respostas do chat e como o ícone da aba do navegador.
+- De preferência QUADRADA (ex.: 512 x 512 pixels). No chat ela aparece pequena (um círculo de ~40 px),
+  então funciona melhor um símbolo simples, sem textos pequenos.
+- Para conferir se o sistema achou a imagem: ⚙️ → Perfil e aparência → "Logo do chatbot".
+  Lá aparece a imagem que está sendo usada e o caminho exato desta pasta.
+- Se não houver nenhuma imagem aqui, aparece o ✨.

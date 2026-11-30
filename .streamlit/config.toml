@@ -1,0 +1,8 @@
+# As cores do app vêm do ⚙️ → Perfil e aparência (aplicativo/temas.py).
+# O tema-base do Streamlit fica fixo no claro, para não misturar com o "Dark" do Streamlit nem com o modo
+# escuro do computador; e o menu de opções do Streamlit (troca de tema, "Deploy") fica escondido.
+[theme]
+base = "light"
+
+[client]
+toolbarMode = "minimal"
